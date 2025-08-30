@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Componentes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Pantalla de Autenticación -->
+    <div id="auth-container" class="auth-container">
+        <div class="auth-form-wrapper">
+            <!-- Formulario de Inicio de Sesión -->
+            <form id="login-form" class="auth-form">
+                <h2>Iniciar Sesión</h2>
+                <div class="form-group">
+                    <label for="login-username">Nombre de Usuario</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Contraseña</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit">Entrar</button>
+                <p class="form-switch">¿No tienes cuenta? <a href="#" id="show-register">Crea una aquí</a></p>
+            </form>
+
+            <!-- Formulario de Registro (Oculto) -->
+            <form id="register-form" class="auth-form hidden">
+                <h2>Crear Cuenta</h2>
+                <div class="form-group">
+                    <label for="register-username">Nombre de Usuario</label>
+                    <input type="text" id="register-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Contraseña</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <button type="submit">Registrarse</button>
+                <p class="form-switch">¿Ya tienes cuenta? <a href="#" id="show-login">Inicia sesión</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contenedor del Panel de Administrador (Oculto por defecto) -->
+    <div id="admin-container" class="admin-container hidden">
+        <header class="store-header">
+            <h1>Panel de Administrador</h1>
+            <div class="header-controls">
+                <button id="admin-logout-button" title="Cerrar Sesión"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </header>
+        <nav id="admin-nav" class="admin-nav">
+            <button data-view="users" class="active">Gestionar Usuarios</button>
+            <button data-view="orders">Gestionar Pedidos</button>
+        </nav>
+        <div id="admin-content-view"></div>
+    </div>
+
+    <!-- Contenedor Principal de la Tienda (Oculto hasta iniciar sesión) -->
+    <div id="store-container" class="store-container hidden">
+        <header class="store-header">
+            <h1>Tienda de Componentes</h1>
+            <div class="header-controls">
+                <span id="welcome-message"></span>
+                <button id="logout-button" title="Cerrar Sesión"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </header>
+
+        <nav class="main-nav">
+            <button data-section="comprar" class="active">Comprar</button>
+            <button data-section="vender">Vender</button>
+            <button data-section="soporte">Soporte Técnico</button>
+        </nav>
+
+        <main>
+            <!-- Sección de Comprar (Visible por defecto) -->
+            <section id="comprar-section" class="store-section">
+                <!-- Contenedor principal para filtros y productos -->
+                <div class="shop-main-content">
+                    <div id="category-filters" class="category-filters">
+                        <!-- Los filtros de categoría se cargarán aquí -->
+                    </div>
+                    <div id="product-list" class="product-list">
+                        <!-- Los productos se cargarán aquí -->
+                    </div>
+                </div>
+                <!-- Barra lateral del carrito -->
+                <aside class="cart-sidebar">
+                    <h2><i class="fas fa-shopping-cart"></i> Carrito</h2>
+                    <ul id="cart-items">
+                        <li class="empty-cart">Tu carrito está vacío.</li>
+                    </ul>
+                    <div class="cart-total">
+                        <strong>Total:</strong>
+                        <span id="cart-total-price">R$ 0,00</span>
+                    </div>
+                    <button id="checkout-button">Finalizar Compra</button>
+                </aside>
+            </section>
+
+            <!-- Sección de Vender (Oculta) -->
+            <section id="vender-section" class="store-section hidden"></section>
+
+            <!-- Sección de Soporte (Oculta) -->
+            <section id="soporte-section" class="store-section hidden"></section>
+        </main>
+    </div>
+
+    <!-- Modal de Pago (Oculto por defecto) -->
+    <div id="checkout-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button id="close-modal-btn" class="close-modal-btn">&times;</button>
+            <h2>Información de Pago y Envío</h2>
+            <form id="payment-form">
+                <div class="form-group">
+                    <label for="full-name">Nombre Completo</label>
+                    <input type="text" id="full-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Dirección de Envío</label>
+                    <input type="text" id="address" required>
+                </div>
+                <div class="form-group">
+                    <label for="card-number">Número de Tarjeta (ficticio)</label>
+                    <input type="text" id="card-number" placeholder="xxxx-xxxx-xxxx-xxxx" required>
+                </div>
+                <div class="form-group">
+                    <label for="card-expiry">Fecha de Vencimiento</label>
+                    <input type="text" id="card-expiry" placeholder="MM/AA" required>
+                </div>
+                <button type="submit" class="submit-payment-btn">Pagar Ahora</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Banear Usuario -->
+    <div id="ban-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button id="close-ban-modal-btn" class="close-modal-btn">&times;</button>
+            <h2 id="ban-modal-title">Gestionar Baneo de Usuario</h2>
+            <form id="ban-form">
+                <input type="hidden" id="ban-username">
+                <div class="form-group">
+                    <label for="ban-reason">Motivo del Baneo</label>
+                    <textarea id="ban-reason" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="ban-duration">Duración</label>
+                    <select id="ban-duration">
+                        <option value="1">1 Día</option>
+                        <option value="7">7 Días</option>
+                        <option value="permanent">Permanente</option>
+                    </select>
+                </div>
+                <button type="submit">Aplicar Baneo</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Botón de Tema Global -->
+    <button id="theme-toggle" aria-label="Alternar tema">
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <script src="scrip.js"></script>
+</body>
+</html>
